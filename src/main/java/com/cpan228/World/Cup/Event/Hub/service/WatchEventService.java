@@ -1,5 +1,7 @@
 package com.cpan228.World.Cup.Event.Hub.service;
 
+import lombok.Getter;
+import com.cpan228.World.Cup.Event.Hub.repository.WatchEventRepository;
 import com.cpan228.World.Cup.Event.Hub.model.WatchEvent;
 import org.springframework.stereotype.Service;
 
@@ -7,17 +9,20 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
+@Getter
 public class WatchEventService {
 
-    private final List<WatchEvent> events = new ArrayList<>();
-    private long nextId = 1L;
+    private WatchEventRepository watchEventRepo;
 
-    public List<WatchEvent> getWatchEvents() {
-        return events;
+    public WatchEventService(WatchEventRepository watchEventRepo) {
+        this.watchEventRepo = watchEventRepo;
     }
 
-    public void addWatchEvent(WatchEvent event) {
-        event.setId(nextId++);
-        events.add(event);
+    public List<WatchEvent> getWatchEvents() {
+        return watchEventRepo.findAll();
+    }
+
+    public void addWatchEvent(WatchEvent watchEvent) {
+        watchEventRepo.save(watchEvent);
     }
 }
