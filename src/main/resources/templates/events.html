@@ -68,7 +68,7 @@
                             📍 <span th:text="${event.venue}" class="fw-semibold">Venue</span>
                         </div>
                         <div class="text-muted mb-1">
-                            📅 <span th:text="${#temporals.format(event.eventTime, 'dd/MM/yyyy HH:mm')}" class="fw-semibold">Time</span>
+                            📅 <span th:text="${#temporals.format(event.dateTime, 'dd/MM/yyyy HH:mm')}" class="fw-semibold">Time</span>
                         </div>
                         <div class="text-muted">
                             👥 Capacity: <span th:text="${event.capacity}" class="badge bg-secondary fw-bold">0</span> guests
@@ -83,13 +83,13 @@
                         <div class="d-flex align-items-center gap-3 py-2">
                             <!-- Home Team -->
                             <div class="d-flex align-items-center gap-2">
-                                <img th:src="${event.match.homeTeam.flagUrl}" th:alt="${event.match.homeTeam.name}" class="team-flag">
+                                <img th:src="${event.match.homeTeam.flagUrl}" th:alt="${event.match.homeTeam.name}" th:title="${event.match.homeTeam.name}" class="team-flag">
                                 <span th:text="${event.match.homeTeam.name}" class="fw-bold text-dark fs-5">USA</span>
                             </div>
                             <span class="text-danger fw-bold fs-5">VS</span>
                             <!-- Away Team -->
                             <div class="d-flex align-items-center gap-2">
-                                <img th:src="${event.match.awayTeam.flagUrl}" th:alt="${event.match.awayTeam.name}" class="team-flag">
+                                <img th:src="${event.match.awayTeam.flagUrl}" th:alt="${event.match.awayTeam.name}" th:title="${event.match.awayTeam.name}" class="team-flag">
                                 <span th:text="${event.match.awayTeam.name}" class="fw-bold text-dark fs-5">Canada</span>
                             </div>
                         </div>
