@@ -24,7 +24,7 @@
                     <!-- Title Input -->
                     <div class="mb-3">
                         <label for="title" class="form-label fw-bold">Event Title</label>
-                        <input type="text" id="title" th:field="*{title}" class="form-control" placeholder="e.g. Semi-Final Watch Party" required>
+                        <input type="text" id="title" th:field="*{title}" class="form-control" placeholder="e.g. Semi-Final Watch Party" th:classappend="${#fields.hasErrors('title') ? 'is-invalid' : ''}" required>
                         <div class="text-danger" th:if="${#fields.hasErrors('title')}" th:errors="*{title}">
                         </div>
                     </div>
@@ -32,7 +32,7 @@
                     <!-- Venue Input -->
                     <div class="mb-3">
                         <label for="venue" class="form-label fw-bold">Venue / Location</label>
-                        <input type="text" id="venue" th:field="*{venue}" class="form-control" placeholder="e.g. Downtown Sports Bar" required>
+                        <input type="text" id="venue" th:field="*{venue}" class="form-control" placeholder="e.g. Downtown Sports Bar" th:classappend="${#fields.hasErrors('venue') ? 'is-invalid' : ''}" required>
                         <div class="text-danger" th:if="${#fields.hasErrors('venue')}" th:errors="*{venue}">
                         </div>
                     </div>
@@ -40,7 +40,7 @@
                     <!-- Match Dropdown -->
                     <div class="mb-3">
                         <label for="match" class="form-label fw-bold">Select Match</label>
-                        <select th:field="*{match.id}" id="match" class="form-select" required>
+                        <select th:field="*{match.id}" id="match" class="form-select" th:classappend="${#fields.hasErrors('match.id') ? 'is-invalid' : ''}" required>
                             <option value="">-- Select Match --</option>
                             <option th:each="m : ${matches}" 
                                     th:value="${m.id}" 
@@ -48,12 +48,14 @@
                                 USA vs Canada
                             </option>
                         </select>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('match.id')}" th:errors="*{match.id}">
+                        </div>
                     </div>
 
                     <!-- Event Time Picker -->
                     <div class="mb-3">
                         <label for="eventTime" class="form-label fw-bold">Event Date & Time</label>
-                        <input type="datetime-local" id="eventTime" th:field="*{eventTime}" class="form-control" required>
+                        <input type="datetime-local" id="eventTime" th:field="*{eventTime}" class="form-control" th:classappend="${#fields.hasErrors('eventTime') ? 'is-invalid' : ''}" required>
                         <div class="text-danger" th:if="${#fields.hasErrors('eventTime')}" th:errors="*{eventTime}">
                         </div>
                     </div>
@@ -61,7 +63,7 @@
                     <!-- Capacity Input -->
                     <div class="mb-4">
                         <label for="capacity" class="form-label fw-bold">Capacity (Guests limit)</label>
-                        <input type="number" id="capacity" th:field="*{capacity}" class="form-control" placeholder="e.g. 50" min="1" required>
+                        <input type="number" id="capacity" th:field="*{capacity}" class="form-control" placeholder="e.g. 50" min="1" th:classappend="${#fields.hasErrors('capacity') ? 'is-invalid' : ''}" required>
                         <div class="text-danger" th:if="${#fields.hasErrors('capacity')}" th:errors="*{capacity}">
                         </div>
                     </div>
