@@ -114,3 +114,25 @@ body {
 .match-status {
     font-weight: bold;
 }
+
+/* Watch Event Form */
+.form-control,
+.form-select {
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #0F2B1D;
+    box-shadow: 0 0 0 0.2rem rgba(15, 43, 29, 0.15);
+}
+
+.form-card h3 {
+    border-left: 5px solid #0F2B1D;
+    padding-left: 15px;
+}
+
+.invalid-feedback {
+    font-weight: 500;
+}
