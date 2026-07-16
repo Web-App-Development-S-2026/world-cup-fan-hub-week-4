@@ -1,5 +1,7 @@
 package com.cpan228.World.Cup.Event.Hub.model;
 
+import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -10,16 +12,30 @@ import java.time.LocalDateTime;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
+@Entity
+@Table(name = "WATCH_EVENTS")
 public class WatchEvent {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @NotBlank(message = "Title is required")
     private String title;
+
+    @NotBlank(message = "Venue is required")
     private String venue;
-    
+
+    @NotNull(message = "Event time is required")
+    @FutureOrPresent(message = "Event time must be today or in the future")
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
     private LocalDateTime eventTime;
-    
-    private Integer capacity;
-    private Match match;
 
+    @NotNull(message = "Capacity is required")
+    @Min(value = 1, message = "Capacity must be at least 1")
+    private Integer capacity;
+
+    @ManyToOne
+    @JoinColumn(name = "match_id")
+    private Match match;
 }
