@@ -1,23 +1,25 @@
 package com.cpan228.World.Cup.Event.Hub.service;
 
 import com.cpan228.World.Cup.Event.Hub.model.WatchEvent;
+import com.cpan228.World.Cup.Event.Hub.repository.WatchEventRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class WatchEventService {
 
-    private final List<WatchEvent> events = new ArrayList<>();
-    private long nextId = 1L;
+    private WatchEventRepository eventRepo;
+
+    public WatchEventService(WatchEventRepository eventRepo) {
+        this.eventRepo = eventRepo;
+    }
 
     public List<WatchEvent> getWatchEvents() {
-        return events;
+        return eventRepo.findAll();
     }
 
     public void addWatchEvent(WatchEvent event) {
-        event.setId(nextId++);
-        events.add(event);
+        eventRepo.save(event);
     }
 }
