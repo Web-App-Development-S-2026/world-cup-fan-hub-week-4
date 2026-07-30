@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - World Cup Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body class="auth-page">
+<main class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-5">
+            <div class="auth-card">
+                <div class="text-center mb-4">
+                    <div class="auth-icon">🏆</div>
+                    <h1 class="h2 fw-bold text-dark">Join the Hub</h1>
+                    <p class="text-muted">Create your fan account to view matches and events</p>
+                </div>
+
+                <form th:action="@{/register}" th:object="${user}" method="post" novalidate>
+                    <div class="mb-3">
+                        <label for="username" class="form-label fw-bold">Username</label>
+                        <input id="username"
+                               type="text"
+                               th:field="*{username}"
+                               class="form-control"
+                               th:classappend="${#fields.hasErrors('username')} ? 'is-invalid' : ''"
+                               autocomplete="username"
+                               required>
+                        <div class="invalid-feedback"
+                             th:if="${#fields.hasErrors('username')}"
+                             th:errors="*{username}">
+                            Username is required.
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="password" class="form-label fw-bold">Password</label>
+                        <input id="password"
+                               type="password"
+                               th:field="*{password}"
+                               class="form-control"
+                               th:classappend="${#fields.hasErrors('password')} ? 'is-invalid' : ''"
+                               autocomplete="new-password"
+                               required>
+                        <div class="invalid-feedback"
+                             th:if="${#fields.hasErrors('password')}"
+                             th:errors="*{password}">
+                            Password is required.
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-submit w-100 py-2">Create Account</button>
+                </form>
+
+                <p class="text-center text-muted mt-4 mb-0">
+                    Already registered?
+                    <a th:href="@{/login}" class="fw-bold text-success">Sign in</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

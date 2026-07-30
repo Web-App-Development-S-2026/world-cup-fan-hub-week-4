@@ -114,3 +114,31 @@ body {
 .match-status {
     font-weight: bold;
 }
+
+/* Login and Registration Pages */
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(rgba(15, 43, 29, 0.88), rgba(15, 43, 29, 0.88)),
+        radial-gradient(circle at top right, #198754, #0F2B1D);
+    padding: 40px 0;
+}
+
+.auth-card {
+    border-radius: 16px;
+    background: #fff;
+    padding: 36px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}
+
+.auth-icon {
+    font-size: 3rem;
+    line-height: 1;
+    margin-bottom: 16px;
+}
+
+.auth-card .form-control {
+    min-height: 48px;
+}
